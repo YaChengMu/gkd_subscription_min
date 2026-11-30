@@ -114,6 +114,7 @@ export default defineGkdApp({
         '.guild.base.QPublicFragmentActivityForMainWebActivity', //频道页
         'com.qzone.reborn.base.QZoneShellActivity', //空友爱看页
         '.activity.SplashActivity', //空间动态页
+        '.activity.QPublicTransFragmentActivity', //频道短视频页
       ],
       rules: [
         {
@@ -127,6 +128,7 @@ export default defineGkdApp({
             //选择器1️⃣
             'https://i.gkd.li/i/30876372',
             'https://i.gkd.li/i/33749525',
+            'https://i.gkd.li/i/35554371',
 
             //选择器2️⃣
             'https://i.gkd.li/i/21947672',
@@ -165,6 +167,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/28942736',
             'https://i.gkd.li/i/30876374',
             'https://i.gkd.li/i/33749584',
+            'https://i.gkd.li/i/35554352', // 关闭这条
           ],
           exampleUrls: [
             'https://e.gkd.li/62772b6a-f349-4701-8c1d-5bfa08a4f6c9',
@@ -184,6 +187,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/28942737',
             'https://i.gkd.li/i/30876376',
             'https://i.gkd.li/i/33749791',
+            'https://i.gkd.li/i/35554291',
           ],
           exampleUrls: [
             'https://e.gkd.li/a5da537d-d1cc-4420-a9a4-3329cf4a8fad',
@@ -397,6 +401,25 @@ export default defineGkdApp({
             'https://i.gkd.li/i/16549500',
             'https://i.gkd.li/i/16555184',
           ],
+        },
+      ],
+    },
+    {
+      key: 25,
+      name: '局部广告-可能想认识的人',
+      desc: '点击x掉',
+      rules: [
+        {
+          fastQuery: true,
+          actionCd: 300,
+          activityIds: '.activity.SplashActivity',
+          matches:
+            '[text="可能想认识的人"] < [childCount=2] < [index=0] + AbsListView >2 @ImageView[clickable=true] - [vid="result_layout"] > [text="添加"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/35564627',
+            'https://i.gkd.li/i/35564711',
+          ],
+          exampleUrls: 'https://e.gkd.li/c0a73731-df38-4324-8965-bdf83bb2b12c',
         },
       ],
     },
