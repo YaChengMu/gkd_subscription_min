@@ -169,6 +169,14 @@ export default defineGkdApp({
             'TextureView < FrameLayout + FrameLayout > TextView[text="关闭"][clickable=true][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/34167893',
         },
+        {
+          key: 9,
+          name: '金币奖励弹窗',
+          activityIds: '.pages.main.MainFragmentActivity',
+          matches:
+            '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/35824585',
+        },
       ],
     },
     {
@@ -594,7 +602,7 @@ export default defineGkdApp({
           ],
           matches: [
             '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500]', //出现评论区的可快查特征, 防阻塞同界面的其他规则
-            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"])', //无快查
+            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"][visibleToUser=true])', //无快查
           ],
           snapshotUrls: [
             'https://i.gkd.li/i/35147917', //A 展开...条回复
@@ -613,6 +621,22 @@ export default defineGkdApp({
             'https://e.gkd.li/0d2d257a-abda-4255-b971-faf06b565cb7',
             'https://e.gkd.li/4fc71629-5b01-4c60-a356-0b89c3b7e162',
           ],
+        },
+        {
+          key: 3,
+          name: '③剧评详情-点击[展开n条回复]',
+          activityIds:
+            'com.dragon.community.impl.comment.playlet.detail.page.CSSPlayletCommentDetailsActivity',
+          matches: '@[clickable=true] > [text^="展开"][text$="条回复"]',
+          snapshotUrls: 'https://i.gkd.li/i/35778727',
+        },
+        {
+          key: 4,
+          name: '③点击[更多]展开长剧评',
+          activityIds: '.component.shortvideo.impl.ShortSeriesActivity',
+          matches:
+            '[text="回复"] -n [vid="content_text"] > [text="更多"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35778731',
         },
       ],
     },

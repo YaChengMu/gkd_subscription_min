@@ -132,9 +132,10 @@ export default defineGkdApp({
             '.profile.ui.UserProfileActivity',
             '.detail.ui.DetailActivity',
             '.setting.serverpush.ui.PushSettingManagerActivity',
+            '.search.activity.SearchResultActivity',
           ],
           matches: [
-            'TextView[text$="提醒" || text$="通知"][text.length>5][visibleToUser=true]',
+            'TextView[text*="提醒" || text*="通知"][text.length>5][visibleToUser=true]',
             '[text="以后再说" || text="暂不开启" || text="禁止" || text="取消" || text="保持现状"][clickable=true]',
           ],
           snapshotUrls: [
@@ -146,6 +147,8 @@ export default defineGkdApp({
             'https://i.gkd.li/i/18419574', // 私信通知
             'https://i.gkd.li/i/18417891', // 朋友消息通知
             'https://i.gkd.li/i/29828761', // 保持现状
+            'https://i.gkd.li/i/35824583', // 搜索结果页
+            'https://i.gkd.li/i/35880868', // 开启通知不错过朋友消息
           ],
         },
       ],
@@ -220,6 +223,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/14740312', //添加抖音商城到桌面
             'https://i.gkd.li/i/14325749', //开启搜索组件到桌面
             'https://i.gkd.li/i/18009276', //添加火花桌面小组件
+            'https://i.gkd.li/i/35779723', //添加「抖音直播」到手机桌面
           ],
           exampleUrls: 'https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc',
         },

@@ -48,33 +48,26 @@ export default defineGkdApp({
     {
       key: 2,
       name: '局部广告-悬浮广告',
-      activityIds: '.MainFrameActivity',
+      desc: '点击[x]掉右侧小悬浮窗',
       rules: [
         {
           key: 0,
+          activityIds: [
+            '.MainFrameActivity',
+            'com.jd.lib.ttt.page.TTTMultiPageActivity',
+          ],
           matches:
-            'FrameLayout + RelativeLayout > RelativeLayout > ImageView + ImageView[desc=null][visibleToUser=true]',
+            '[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && height>100] <(1,2) [childCount=2] > [name$="TextView" || name$="ImageView"][text=null || text=""][visibleToUser=true][height<88]',
           snapshotUrls: [
             'https://i.gkd.li/i/12642270',
-            'https://i.gkd.li/i/12774910',
-          ],
-          excludeSnapshotUrls: 'https://i.gkd.li/i/15110548',
-        },
-        {
-          key: 1,
-          matches:
-            '@ImageView[id!=null] + FrameLayout[childCount=3] > ImageView + LinearLayout + TextView',
-          snapshotUrls: 'https://i.gkd.li/i/13242002',
-        },
-        {
-          key: 2,
-          matches: '[desc="关闭浮层icon"][clickable=true][visibleToUser=true]',
-          snapshotUrls: [
+            'https://i.gkd.li/i/13242002',
             'https://i.gkd.li/i/13165659',
             'https://i.gkd.li/i/12837870',
-            'https://i.gkd.li/i/13072091',
-            'https://i.gkd.li/i/12837870',
-            'https://i.gkd.li/i/15077913', // 防止误触
+            'https://i.gkd.li/i/36178395',
+          ],
+          excludeSnapshotUrls: [
+            'https://i.gkd.li/i/15110548', // [width=-40]
+            'https://i.gkd.li/i/15077913', // [width=0]
           ],
         },
       ],
@@ -89,9 +82,16 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          activityIds: '.MainFrameActivity',
+          matches:
+            '[text*="通知权限"] +n [visibleToUser=true] > [text="取消"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35910443',
+        },
+        {
+          key: 1,
           activityIds: [
             '.MainFrameActivity',
-            'com.jd.lib.message.messagecenter',
+            'com.jd.lib.message.messagecenter', //通配
           ],
           matches:
             '@ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true] -n [text="开启消息通知"]',
@@ -103,7 +103,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 1,
+          key: 2,
           activityIds: 'com.jd.lib.message.messagecenter',
           matches: '@[clickable=true] + [text^="打开系统通知"]',
           snapshotUrls: 'https://i.gkd.li/i/12839865',
