@@ -357,7 +357,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 3,
           activityIds: [
             '.MainActivityV2',
             'com.bilibili.vip.web.VipWebActivity',
@@ -371,6 +371,13 @@ export default defineGkdApp({
           ],
           excludeSnapshotUrls: 'https://i.gkd.li/i/34777480', //已折叠, [vid="vip_panel"][height=243]
           exampleUrls: 'https://e.gkd.li/41a7f3ae-c01d-4f1e-a90a-5fefa4606393',
+        },
+        {
+          key: 4,
+          activityIds: 'com.bilibili.vip.web.VipWebActivity',
+          matches:
+            '@Button[desc="收起收银台"] -2 [index=0][text*="套餐"] < View < AlertDialog < View <5 View < WebView < WebView < [vid="webview"]',
+          snapshotUrls: 'https://i.gkd.li/i/36318508',
         },
         {
           key: 5,
@@ -1008,6 +1015,25 @@ export default defineGkdApp({
           matches: '@[clickable=true] > [desc="关闭暂停页"] + Button',
           snapshotUrls: 'https://i.gkd.li/i/35617837',
           exampleUrls: 'https://e.gkd.li/6caaac84-332b-4027-8f43-28cbf717c409',
+        },
+      ],
+    },
+    {
+      key: 36,
+      name: '局部广告-视频页直播预约横幅',
+      desc: '关闭视频页中的直播预约横幅',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds:
+            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+          matches:
+            '[text*="直播"] +n [text="立即预约"] +n [vid="close"][clickable=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/36207930',
+            'https://i.gkd.li/i/36207988',
+          ],
+          exampleUrls: 'https://e.gkd.li/66b0381d-5735-47c7-a852-fbd0abe254b2',
         },
       ],
     },
